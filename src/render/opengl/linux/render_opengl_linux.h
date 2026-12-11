@@ -9,6 +9,7 @@
 
 #define R_OPENGL_LINUX_BACKEND_GLX 0
 #define R_OPENGL_LINUX_BACKEND_EGL 1
+#define R_OPENGL_LINUX_BACKEND_WAYLAND_EGL 2
 
 ////////////////////////////////
 //~ rjf: Decide On Backend
@@ -24,6 +25,8 @@
 # include "glx/render_opengl_linux_glx.h"
 #elif R_OPENGL_LINUX_BACKEND == R_OPENGL_LINUX_BACKEND_EGL
 # include "egl/render_opengl_linux_egl.h"
+#elif R_OPENGL_LINUX_BACKEND == R_OPENGL_LINUX_BACKEND_WAYLAND_EGL
+# include "wayland/render_opengl_linux_wayland_egl.h"
 #else
 # error Linux OpenGL backend not specified.
 #endif

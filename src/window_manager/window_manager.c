@@ -49,6 +49,7 @@ wm_string_from_event_kind(WM_EventKind kind)
     case WM_EventKind_Scroll:               {result = s("Scroll");}break;
     case WM_EventKind_WindowLoseFocus:      {result = s("WindowLoseFocus");}break;
     case WM_EventKind_WindowClose:          {result = s("WindowClose");}break;
+    case WM_EventKind_WindowResize:         {result = s("WindowResize");}break;
     case WM_EventKind_FileDrop:             {result = s("FileDrop");}break;
     case WM_EventKind_Wakeup:               {result = s("Wakeup");}break;
   }

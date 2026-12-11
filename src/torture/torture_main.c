@@ -213,6 +213,9 @@
 #include "rdi_from_pdb/tests/rdi_from_pdb_tests.c"
 #include "raddbg/tests/raddbg_tests.c"
 #include "eval2/tests/eval2_tests.c"
+#if OS_LINUX
+#include "linux/window_manager/tests/linux_window_manager_tests.c"
+#endif
 
 internal B32 frame(void) { return 0; }
 

@@ -249,6 +249,15 @@ on the system:
 - `libxrandr`
 - `libgl`
 - `libegl`
+- `libwayland-client`
+- `libwayland-cursor`
+- `libwayland-egl`
+- `libxkbcommon`
+
+The X11 runtime libraries are only linked by the default X11 backend, and the
+Wayland runtime libraries are only linked by the Wayland backend. The X11
+development headers (`libx11-dev`) are required to compile either backend,
+because both reuse the shared X11-keysym key mapping.
 
 You'll need the development packages for them in order to build. These can be
 installed using one of the following commands, depending on your distribution:
@@ -256,13 +265,13 @@ installed using one of the following commands, depending on your distribution:
 #### Ubuntu / Debian / Mint 
 
 ```
-sudo apt install -y libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxrandr-dev libgl-dev libegl-dev
+sudo apt install -y libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxrandr-dev libgl-dev libegl-dev libwayland-dev libxkbcommon-dev
 ```
 
 #### Arch / Manjaro
 
 ```
-sudo pacman -S --needed freetype2 libx11 libxext libxfixes libxrandr libglvnd
+sudo pacman -S --needed freetype2 libx11 libxext libxfixes libxrandr libglvnd wayland libxkbcommon
 ```
 
 ### 3. Building
@@ -307,6 +316,33 @@ Linker, or the `radbin` CLI binary file utility:
 ./build.sh radlink release
 ./build.sh radbin release
 ```
+
+On Linux, the debugger uses the X11 backend by default. To compile the Wayland
+backend instead, pass the `wayland` argument:
+
+```
+./build.sh raddbg wayland
+```
+
+Backend selection is compile-time only; both variants write the same
+`build/raddbg` executable.
+
+#### Wayland backend limitations
+
+The Wayland backend is fully functional, but the protocol intentionally leaves
+several window-management decisions to the compositor, so some X11 behaviors
+cannot be reproduced:
+
+- Clients cannot programmatically focus, raise, or move windows between
+  outputs. `wm_window_focus`, `wm_window_bring_to_front`, and
+  `wm_window_set_monitor` are therefore no-ops on Wayland.
+- `xdg-toplevel` does not report minimized state, so `wm_window_is_minimized`
+  always returns false.
+- Window position is not exposed to clients; monitor queries report the first
+  output rather than a per-window association.
+- Decorations use `xdg-decoration` when the compositor supports it. Otherwise
+  the compositor draws its own (possibly none); the application's built-in
+  title bar and resize edges are used for windows that request custom borders.
 
 ---
 

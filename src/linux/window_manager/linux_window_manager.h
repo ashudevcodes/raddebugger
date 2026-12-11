@@ -13,10 +13,11 @@
 #include <X11/extensions/sync.h>
 #include <X11/extensions/Xfixes.h>
 #include <X11/extensions/Xrandr.h>
-#include <X11/keysym.h>
-#include <X11/keysymdef.h>
 #include <poll.h>
 #include <sys/eventfd.h>
+
+#include "linux_window_manager_common.h"
+#include "linux_window_manager_keysym.h"
 
 ////////////////////////////////
 //~ rjf: X definitions
@@ -36,13 +37,6 @@
 
 ////////////////////////////////
 //~ rjf: Window State
-
-typedef struct LNX_WM_WindowClientArea LNX_WM_WindowClientArea;
-struct LNX_WM_WindowClientArea
-{
-  LNX_WM_WindowClientArea *next;
-  Rng2F32 rect;
-};
 
 typedef struct LNX_WM_Window LNX_WM_Window;
 struct LNX_WM_Window
@@ -116,6 +110,5 @@ global LNX_WM_State *lnx_wm_state = 0;
 internal LNX_WM_Window *lnx_window_from_x11window(Window window);
 internal int lnx_moveresize_code_from_pos(LNX_WM_Window *window, Vec2F32 pos, B32 *out_is_in_client_area);
 internal KeySym lnx_wm_keysym_from_key(WM_Key key);
-internal WM_Key lnx_wm_key_from_keysym(KeySym ks, B32 *out_is_right_sided);
 
 #endif // LINUX_WINDOW_MANAGER_H

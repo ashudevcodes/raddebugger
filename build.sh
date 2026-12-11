@@ -29,6 +29,10 @@ if [[ "${asan:-0}" == "1" ]]; then
   echo "[asan enabled]"
   auto_compile_flags="$auto_compile_flags -fsanitize=address"
 fi
+if [[ "${wayland:-0}" == "1" ]]; then
+  echo "[wayland backend]"
+  auto_compile_flags="$auto_compile_flags -DWM_WAYLAND=1 -DR_OPENGL_LINUX_BACKEND=R_OPENGL_LINUX_BACKEND_WAYLAND_EGL"
+fi
 
 # --- Mix Git Commit ID -------------------------------------------------------
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -73,11 +77,19 @@ cc_link_dll="-fPIC"
 if [[ "$platform" == "Linux" ]]; then
   if [[ -x "$(command -v pkg-config)" ]]; then
     cc_font_provider="$(pkg-config --cflags --libs freetype2)"
-    cc_os_gfx="$(pkg-config --cflags --libs x11 xext xfixes xrandr)"
+    if [[ "${wayland:-0}" == "1" ]]; then
+      cc_os_gfx="$(pkg-config --cflags --libs wayland-client wayland-cursor wayland-egl xkbcommon)"
+    else
+      cc_os_gfx="$(pkg-config --cflags --libs x11 xext xfixes xrandr)"
+    fi
     cc_render="$(pkg-config --cflags --libs gl egl)"
   else
     cc_font_provider="-I/usr/include/freetype2 -lfreetype"
-    cc_os_gfx="-lX11 -lXext -lXfixes -lXrandr"
+    if [[ "${wayland:-0}" == "1" ]]; then
+      cc_os_gfx="-lwayland-client -lwayland-cursor -lwayland-egl -lxkbcommon"
+    else
+      cc_os_gfx="-lX11 -lXext -lXfixes -lXrandr"
+    fi
     cc_render="-lGL -lEGL"
   fi
 fi

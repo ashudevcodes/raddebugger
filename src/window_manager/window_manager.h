@@ -92,6 +92,7 @@ typedef enum WM_EventKind
   WM_EventKind_Scroll,
   WM_EventKind_WindowLoseFocus,
   WM_EventKind_WindowClose,
+  WM_EventKind_WindowResize,
   WM_EventKind_FileDrop,
   WM_EventKind_Wakeup,
   WM_EventKind_COUNT
